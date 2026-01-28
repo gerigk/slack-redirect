@@ -1,0 +1,19 @@
+ <!DOCTYPE html>
+     <html>
+     <head>
+         <title>Redirecting...</title>
+     </head>
+     <body>
+         <p>Redirecting to Feedback Tool...</p>
+         <script>
+             const params = new URLSearchParams(window.location.search);
+             const code = params.get('code');
+             const state = params.get('state');
+             if (code) {
+                 window.location.href = `feedbacktool://slack-oauth?code=${code}&state=${state}`;
+             } else {
+                 document.body.innerHTML = '<p>Error: No authorization code received</p>';
+             }
+         </script>
+     </body>
+     </html>
